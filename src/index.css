@@ -1,34 +1,329 @@
-/* Feuille de style de départ : le projet évalue React, pas le CSS.
-   Tu peux l'utiliser telle quelle, la modifier, ou demander à une IA de réécrire tout le CSS
-   et de placer les classes (className) dans ton JSX : c'est la seule aide complète autorisée. */
+
 :root {
   --fond: #f7f8fa;
-  --texte: #1f1f1f;
-  --discret: #666666;
-  --accent: #0b6e4f;
-  --bord: #dddddd;
+  --blanc: #ffffff;
+  --texte: #172b45;
+  --discret: #68778a;
+  --accent: #f07816;
+  --bleu: #092746;
+  --bord: #e2e7ed;
   --erreur: #b3261e;
+  --ombre: 0 4px 15px rgba(9, 39, 70, 0.07);
 }
-* { box-sizing: border-box; }
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: system-ui, Arial, sans-serif;
   background: var(--fond);
   color: var(--texte);
   line-height: 1.6;
+  overflow-x: hidden;
 }
-.conteneur { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
-.barre-nav { background: #fff; border-bottom: 1px solid var(--bord); }
-.barre-nav .conteneur { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
-.barre-nav a { color: var(--texte); text-decoration: none; padding: .25rem 0; }
-.barre-nav a.active { color: var(--accent); border-bottom: 2px solid var(--accent); font-weight: 600; }
-.grille { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-.carte { background: #fff; border: 1px solid var(--bord); border-radius: 8px; padding: 1rem; }
-.carte h3 { margin-top: 0; text-transform: capitalize; }
-.bouton { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: .5rem .9rem; cursor: pointer; }
-.bouton.secondaire { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
-.champ { display: block; width: 100%; padding: .5rem; margin: .25rem 0 .75rem; border: 1px solid var(--bord); border-radius: 6px; font: inherit; }
-.etat-chargement { color: var(--discret); font-style: italic; }
-.etat-erreur { color: var(--erreur); border: 1px solid var(--erreur); border-radius: 6px; padding: .75rem; }
-.message-erreur { color: var(--erreur); font-size: .9rem; margin: -.5rem 0 .75rem; }
-.discret { color: var(--discret); font-size: .9rem; }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  background: var(--blanc);
+  min-height: 85px;
+  padding: 12px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  border-bottom: 1px solid var(--bord);
+  box-shadow: var(--ombre);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  width: 190px;
+  max-height: 65px;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--bleu);
+  font-weight: 600;
+  padding: 8px 0;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+
+/* CONTENU PRINCIPAL */
+
+.main-content {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 40px 25px;
+}
+
+.conteneur {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--bleu);
+  line-height: 1.3;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+/* GRILLE ET CARTES */
+
+.grille {
+  display: grid;
+  gap: 25px;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 260px), 1fr)
+  );
+  align-items: stretch;
+}
+
+.carte {
+  min-width: 0;
+  background: var(--blanc);
+  border: 1px solid var(--bord);
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: var(--ombre);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.carte:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(9, 39, 70, 0.12);
+}
+
+.carte h3 {
+  margin-top: 0;
+  color: var(--bleu);
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+/* CARTES ARTICLES */
+
+.carte-article {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.carte-article p {
+  overflow-wrap: anywhere;
+}
+
+.carte-article .bouton {
+  align-self: flex-start;
+  margin-top: 10px;
+}
+
+/* BOUTONS */
+
+.bouton {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--blanc);
+  border: none;
+  border-radius: 7px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.bouton:hover {
+  background: #d9650c;
+  text-decoration: none;
+}
+
+.bouton.secondaire {
+  background: var(--blanc);
+  color: var(--bleu);
+  border: 1px solid var(--bleu);
+}
+
+/* FORMULAIRES */
+
+form {
+  width: 100%;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.champ {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0 15px;
+  border: 1px solid var(--bord);
+  border-radius: 7px;
+  font: inherit;
+  background: var(--blanc);
+  color: var(--texte);
+  outline: none;
+}
+
+textarea.champ {
+  resize: vertical;
+}
+
+.champ:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(240, 120, 22, 0.12);
+}
+
+/* ETATS */
+
+.etat-chargement {
+  color: var(--discret);
+  font-style: italic;
+}
+
+.etat-erreur {
+  color: var(--erreur);
+  border: 1px solid var(--erreur);
+  border-radius: 7px;
+  padding: 15px;
+  background: #fff5f4;
+}
+
+.message-erreur {
+  color: var(--erreur);
+  font-size: 0.9rem;
+  margin: -8px 0 15px;
+}
+
+.discret {
+  color: var(--discret);
+  font-size: 0.9rem;
+}
+
+/* PIED DE PAGE */
+
+.footer {
+  background: var(--bleu);
+  color: var(--blanc);
+  text-align: center;
+  padding: 22px;
+  margin-top: 40px;
+}
+
+/* RESPONSIVE : TABLETTES */
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .logo img {
+    width: 160px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .main-content {
+    padding: 25px 15px;
+  }
+
+  .grille {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, 240px), 1fr)
+    );
+  }
+}
+
+/* RESPONSIVE : TELEPHONES */
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 12px;
+  }
+
+  .logo img {
+    width: 140px;
+  }
+
+  .nav-links {
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .main-content {
+    padding: 20px 12px;
+  }
+
+  .carte {
+    padding: 16px;
+  }
+
+  .bouton {
+    max-width: 100%;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+}
